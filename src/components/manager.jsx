@@ -8,6 +8,7 @@ const Manager = () => {
 
   const [form, setform] = useState({ url: "", username: "", password: "" })
   const [password, setpassword] = useState([])
+  const [show, setShow] = useState(false);
 
   const handlechange = (e) => {
     setform({ ...form, [e.target.name]: e.target.value, id: Date.now() })
@@ -27,18 +28,10 @@ const Manager = () => {
     if (saved) setpassword(JSON.parse(saved));
   }, []);
 
-  const ref = useRef()
-  const toogleref = useRef()
 
-  const changepng = () => {
-    if (ref.current.src.includes("eye.png")) {
-      ref.current.src = eyelock;
-      toogleref.current.type = "text";
-    } else {
-      ref.current.src = eye;
-      toogleref.current.type = "password";
-    }
-  };
+ const togglePassword = () => {
+  setShow(prev => !prev);
+};
 
   const cut = (id) => {
     const newList = password.filter((item) => item.id !== id);
@@ -94,22 +87,20 @@ const Manager = () => {
 
           <div className="relative w-full sm:w-[35%]">
             <input
-              type="password"
-              name="password"
-              placeholder="Enter Password"
-              className="border rounded-full w-full px-3 py-2 outline-green-400"
-              onChange={handlechange}
-              value={form.password}
-              ref={toogleref}
-            />
+  type={show ? "text" : "password"}
+  name="password"
+  placeholder="Enter Password"
+  className="border rounded-full w-full px-3 py-2 outline-green-400"
+  onChange={handlechange}
+  value={form.password}
+/>
 
             <img
               className="absolute right-4 top-2 w-6 cursor-pointer"
-              src={eye}
+              src={show ? eyelock : eye}
               alt="eye"
-              onClick={changepng}
-              ref={ref}
-            />
+              onClick={togglePassword}
+              />
           </div>
 
         </div>
