@@ -109,8 +109,8 @@ const Manager = () => {
       {/* SAVE BUTTON */}
       <div className="flex justify-center mt-8">
         <button
-          onClick={savepassword}
-          className="bg-green-500 hover:bg-green-600 text-white px-8 py-2 rounded-full font-semibold"
+         onClick={savepassword}
+          className="bg-green-500 hover:bg-green-600 text-white px-8 py-2 rounded-full font-semibold cursor-pointer"
         >
           Save Password
         </button>
@@ -136,7 +136,7 @@ const Manager = () => {
             <tbody>
               {password.map((item) => (
                 <tr key={item.id} className="bg-green-100 text-center">
-                  <td className="border px-2 py-2 break-all">{item.url}</td>
+                  <td className="border px-2 py-2 break-all"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></td>
                   <td className="border px-2 py-2 break-all">{item.username}</td>
                   <td className="border px-2 py-2 break-all">{item.password}</td>
                   <td className="border px-2 py-2">
